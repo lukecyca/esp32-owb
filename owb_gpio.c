@@ -38,7 +38,7 @@
 #include "esp_log.h"
 #include "sdkconfig.h"
 #include "driver/gpio.h"
-#include "rom/ets_sys.h"    // for ets_delay_us()
+#include "rom/ets_sys.h"    // for esp_rom_delay_us()
 #include "rom/gpio.h"       // for gpio_pad_select_gpio()
 
 #include "owb.h"
@@ -84,7 +84,7 @@ static const struct _OneWireBus_Timing _StandardTiming = {
 
 static void _us_delay(uint32_t time_us)
 {
-    ets_delay_us(time_us);
+    esp_rom_delay_us(time_us);
 }
 
 /// @cond ignore
